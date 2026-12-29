@@ -1,0 +1,39 @@
+{
+    "Lua.runtime.nonstandardSymbol": [
+        "/**/",
+        "`",
+        "+=",
+        "-=",
+        "*=",
+        "/="
+    ],
+    "Lua.runtime.version": "Lua 5.4",
+    "Lua.diagnostics.globals": [
+        "lib",
+        "cache",
+        "locale",
+        "MySQL",
+        "QBX",
+        "qbx"
+    ],
+    "Lua.diagnostics.disable": [
+        "lowercase-global"
+    ],
+    "Lua.runtime.plugin": "/Users/adambiegert/lua-addons/fivem-lls-addon/plugin.lua",
+    "Lua.workspace.ignoreDir": [
+        ".vscode",
+        ".git",
+        ".github",
+        "node_modules",
+        "\\[cfx\\]",
+        "web"
+    ],
+    "Lua.workspace.library": [
+        "/Users/adambiegert/lua-addons/fivem-lls-addon/library",
+        "/Users/adambiegert/lua-addons/ox_types/library"
+    ],
+    "Lua.workspace.checkThirdParty": "Ask",
+    "Lua.workspace.userThirdParty": [
+        "/Users/adambiegert/lua-addons"
+    ],
+}
