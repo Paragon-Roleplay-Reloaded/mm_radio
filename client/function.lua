@@ -343,7 +343,7 @@ function Radio:OpenJammerConfig(id)
                                 end
                             }
                             lib.registerContext(allowedChannels)
-                            
+
                             lib.showContext('jammer_allowed_channel')
                         end
                     }
@@ -496,6 +496,29 @@ lib.addKeybind({
 local function switchChannel(step)
     if not Radio.onRadio then return end
     JoinRadio(tonumber(('%.10g'):format(Radio.RadioChannel + step)))
+    lib.notify({
+        title = locale('join_notify_title'),
+        description = locale('join_notify_description'):format(Radio.RadioChannel + step),
+        duration = 5000,
+        position = 'center-right',
+        type = 'inform'
+    })
+end
+
+local function switchVolume(step)
+    if not Radio.onRadio then return end
+    local volume = Radio.Volume + step
+    if volume > 100 then volume = 100 end
+    exports['pma-voice']:setRadioVolume(volume)
+    Radio.Volume = volume
+    Radio:update()
+    lib.notify({
+        title = locale('volume_notify_title'),
+        description = locale('volume_notify_description'):format(volume),
+        duration = 5000,
+        position = 'center-right',
+        type = 'inform'
+    })
 end
 
 lib.addKeybind({
@@ -513,6 +536,24 @@ lib.addKeybind({
     defaultKey = 'COMMA',
     onPressed = function()
         switchChannel(-1)
+    end
+})
+
+lib.addKeybind({
+    name = '+volume',
+    description = 'Press to increase the radio volume',
+    defaultKey = 'PAGEUP',
+    onPressed = function()
+        switchVolume(10)
+    end
+})
+
+lib.addKeybind({
+    name = '-volume',
+    description = 'Press to decrease the radio volume',
+    defaultKey = 'PAGEDOWN',
+    onPressed = function()
+        switchVolume(-10)
     end
 })
 
