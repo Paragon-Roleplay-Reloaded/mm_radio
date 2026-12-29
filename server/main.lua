@@ -150,6 +150,7 @@ local function createJammer(data, source)
         }
 
         jammer[#jammer + 1] = jammerData
+
         TriggerClientEvent('mm_radio:client:syncobject', -1, {
             enable = jammerData.enable,
             object = netobj,
@@ -182,7 +183,7 @@ RegisterNetEvent('mm_radio:server:rechargeBattery', function()
     if not Shared.Battery.state then return end
 
     local src = source
-    for i=1, #Shared.RadioItem do
+    for i = 1, #Shared.RadioItem do
         local item = exports.ox_inventory:GetSlotWithItem(src, Shared.RadioItem[i])
         if item then
             local id = item.metadata?.radioId or false
@@ -201,8 +202,9 @@ RegisterNetEvent('mm_radio:server:spawnobject', function(data)
     local coords = data.coords
     local coordsType = type(coords)
     if coordsType ~= 'table' and coordsType ~= 'vector4' then return end
-    if not isFiniteNumber(coords.x) or not isFiniteNumber(coords.y)
-        or not isFiniteNumber(coords.z) or not isFiniteNumber(coords.w) then return end
+    if not isFiniteNumber(coords.x) or not isFiniteNumber(coords.y) or not isFiniteNumber(coords.z) or not isFiniteNumber(coords.w) then
+        return
+    end
 
     local ped = GetPlayerPed(src)
     if ped == 0 or #(GetEntityCoords(ped) - vec3(coords.x, coords.y, coords.z)) > 3.0 then return end
@@ -300,7 +302,7 @@ end)
 
 AddEventHandler('onResourceStop', function(resourceName)
     if (GetCurrentResourceName() ~= resourceName) then return end
-    for i=1, #jammer do
+    for i = 1, #jammer do
         if DoesEntityExist(jammer[i].entity) then DeleteEntity(jammer[i].entity) end
     end
     jammer = {}
@@ -329,7 +331,7 @@ end)
 
 RegisterNetEvent("mm_radio:server:createdefaultjammer", function()
     if spawnedDefaultJammer then return end
-    for i=1, #Shared.Jammer.default do
+    for i = 1, #Shared.Jammer.default do
         local data = Shared.Jammer.default[i]
         createJammer({
             coords = data.coords,
@@ -354,7 +356,7 @@ local function SetRadioData(src, slot)
 end
 
 local function GetSlotWithRadio(source)
-    for i=1, #Shared.RadioItem do
+    for i = 1, #Shared.RadioItem do
         local slot = exports.ox_inventory:GetSlotIdWithItem(source, Shared.RadioItem[i])
         if slot then return slot end
     end

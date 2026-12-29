@@ -7,7 +7,7 @@ end
 local function getNearestJammer()
     local coords = GetEntityCoords(cache.ped)
     local nearest, distance
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         local dist = #(coords - entity.zoneJammer.coords)
         if entity.zoneJammer.insideZone and (not nearest or dist < distance) then
@@ -18,7 +18,7 @@ local function getNearestJammer()
 end
 
 function IsJammed(channel)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.inside and not lib.table.contains(entity.allowedChannels, channel) then return true end
     end
@@ -50,7 +50,7 @@ function ToggleJammerZone(jammer, state)
 end
 
 function Radio:Notify(msg, duration)
-    self:SendSvelteMessage("notify", {msg = msg, duration = duration or 5000})
+    self:SendSvelteMessage("notify", { msg = msg, duration = duration or 5000 })
 end
 
 function Radio:connectSound()
@@ -67,7 +67,7 @@ function Radio:SplitStr(inputstr, sep)
     end
     local t = {}
     for str in string.gmatch(inputstr, "([^" .. sep .. "]+)") do
-        t[#t+1] = str
+        t[#t + 1] = str
     end
     return t
 end
@@ -118,15 +118,15 @@ function Radio:Init(data)
     local rec = {}
     for k, v in pairs(Shared.RestrictedChannels) do
         if v.type == 'job' and lib.table.contains(v.name, self.PlayerJob) then
-            rec[#rec+1] = k
+            rec[#rec + 1] = k
         elseif v.type == 'gang' and lib.table.contains(v.name, self.PlayerGang) then
-            rec[#rec+1] = k
+            rec[#rec + 1] = k
         end
     end
     self.favourite = rec
     for _, val in ipairs(self.userData[self.identifier].favourite) do
         if not lib.table.contains(self.favourite, val) then
-            self.favourite[#self.favourite+1] = val
+            self.favourite[#self.favourite + 1] = val
         end
     end
 
@@ -151,7 +151,7 @@ function Radio:connecttoradio(channel)
     self:connectSound()
     self:Notify(locale('join_notify_description', channel))
     if not lib.table.contains(Radio.recomended, channel) then
-        Radio.recomended[#Radio.recomended+1] = channel
+        Radio.recomended[#Radio.recomended + 1] = channel
     end
     if self.signalJammed then
         Radio.signalJammed = false
@@ -167,7 +167,7 @@ function Radio:doRadioCheck(_)
         if lib.table.contains(Shared.RadioItem, v.name) then
             self.hasRadio = true
             if v.metadata?.radioId or v.info?.radioId then
-                self.batteryData[#self.batteryData+1] = v['metadata'].radioId
+                self.batteryData[#self.batteryData + 1] = v['metadata'].radioId
             end
         end
     end
@@ -208,42 +208,42 @@ end
 
 function Radio:toggleRadioAnimation(pState)
     lib.requestAnimDict('cellphone@')
-	if pState then
-		TriggerEvent("attachItemRadio", "radio01")
-		TaskPlayAnim(cache.ped, "cellphone@", "cellphone_text_read_base", 2.0, 3.0, -1, 49, 0, false, false, false)
-		self.radioProp = CreateObject(`prop_cs_hand_radio`, 1.0, 1.0, 1.0, true, true, false)
-		AttachEntityToEntity(self.radioProp, cache.ped, GetPedBoneIndex(cache.ped, 57005), 0.14, 0.01, -0.02, 110.0, 120.0, -15.0, true, false, false, false, 2, true)
-	else
-		StopAnimTask(cache.ped, "cellphone@", "cellphone_text_read_base", 1.0)
-		ClearPedTasks(cache.ped)
-		if self.radioProp ~= 0 then
-			DeleteObject(self.radioProp)
-			self.radioProp = 0
-		end
-	end
+    if pState then
+        TriggerEvent("attachItemRadio", "radio01")
+        TaskPlayAnim(cache.ped, "cellphone@", "cellphone_text_read_base", 2.0, 3.0, -1, 49, 0, false, false, false)
+        self.radioProp = CreateObject(`prop_cs_hand_radio`, 1.0, 1.0, 1.0, true, true, false)
+        AttachEntityToEntity(self.radioProp, cache.ped, GetPedBoneIndex(cache.ped, 57005), 0.14, 0.01, -0.02, 110.0, 120.0, -15.0, true, false, false, false, 2, true)
+    else
+        StopAnimTask(cache.ped, "cellphone@", "cellphone_text_read_base", 1.0)
+        ClearPedTasks(cache.ped)
+        if self.radioProp ~= 0 then
+            DeleteObject(self.radioProp)
+            self.radioProp = 0
+        end
+    end
 end
 
 function Radio:CalculateTimeToDisplay()
-	local hour = GetClockHours()
+    local hour = GetClockHours()
     local minute = GetClockMinutes()
 
-	if minute <= 9 then
-		minute = "0" .. minute
+    if minute <= 9 then
+        minute = "0" .. minute
     end
 
-    return hour..":"..minute
+    return hour .. ":" .. minute
 end
 
 function Radio:LoadJammer()
     TriggerServerEvent('mm_radio:server:createdefaultjammer')
     local jammer = lib.callback.await('mm_radio:server:getjammer', false)
-    for i=1, #jammer do
+    for i = 1, #jammer do
         TriggerEvent('mm_radio:client:syncobject', jammer[i])
     end
 end
 
 function Radio:RemoveJammerZone()
-    for i=1, #self.jammer do
+    for i = 1, #self.jammer do
         if self.jammer[i].zone then self.jammer[i].zone:remove() end
         self.jammer[i].zoneJammer:remove()
     end
@@ -251,7 +251,7 @@ function Radio:RemoveJammerZone()
 end
 
 function Radio:OpenJammerConfig(id)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == id then
             local isDamaged = IsJammerDamaged(entity.object)
@@ -262,10 +262,10 @@ function Radio:OpenJammerConfig(id)
                 options = {
                     {
                         title = 'Toggle Jammer Switch',
-                        description = 'Turn On/Off this jammer, Current State: '..(entity.enable and 'Enabled' or 'Disabled'),
+                        description = 'Turn On/Off this jammer, Current State: ' .. (entity.enable and 'Enabled' or 'Disabled'),
                         disabled = isDamaged,
                         icon = 'fa-toggle-on',
-                        onSelect = function ()
+                        onSelect = function()
                             TriggerServerEvent('mm_radio:server:togglejammer', entity.id)
                             showJammerText()
                         end
@@ -275,7 +275,7 @@ function Radio:OpenJammerConfig(id)
                         description = 'Remove this jammer',
                         icon = 'fa-trash',
                         disabled = not entity.canRemove,
-                        onSelect = function ()
+                        onSelect = function()
                             TriggerServerEvent('mm_radio:server:removejammer', entity.id, IsJammerDamaged(entity.object))
                             SetTimeout(500, showJammerText)
                         end
@@ -285,7 +285,7 @@ function Radio:OpenJammerConfig(id)
                         description = 'Change the range of this jammer',
                         icon = 'fa-ruler',
                         disabled = isDamaged,
-                        onSelect = function ()
+                        onSelect = function()
                             local input = lib.inputDialog('Jammer Configuration', {
                                 {
                                     type = 'slider',
@@ -308,7 +308,7 @@ function Radio:OpenJammerConfig(id)
                         description = 'Configure Allowed Channel for this jammer',
                         icon = 'fa-circle-check',
                         disabled = isDamaged,
-                        onSelect = function ()
+                        onSelect = function()
                             local allowedChannels = {
                                 id = 'jammer_allowed_channel',
                                 title = 'Allowed Channel',
@@ -316,25 +316,25 @@ function Radio:OpenJammerConfig(id)
                                 onExit = showJammerText,
                                 options = {}
                             }
-                            for j=1, #entity.allowedChannels do
-                                allowedChannels.options[#allowedChannels.options+1] = {
-                                    title = 'Channel '..entity.allowedChannels[j],
+                            for j = 1, #entity.allowedChannels do
+                                allowedChannels.options[#allowedChannels.options + 1] = {
+                                    title = 'Channel ' .. entity.allowedChannels[j],
                                     description = 'Remove this channel from allowed channel',
                                     icon = 'fa-trash',
-                                    onSelect = function ()
+                                    onSelect = function()
                                         table.remove(entity.allowedChannels, j)
                                         TriggerServerEvent('mm_radio:server:removeallowedchannel', entity.id, entity.allowedChannels)
                                         showJammerText()
                                     end
                                 }
                             end
-                            allowedChannels.options[#allowedChannels.options+1] = {
+                            allowedChannels.options[#allowedChannels.options + 1] = {
                                 title = 'Add Channel',
                                 description = 'Add more channel to allowed channel',
                                 icon = 'fa-circle-plus',
-                                onSelect = function ()
+                                onSelect = function()
                                     local input = lib.inputDialog('Add Channel', {
-                                        {type = 'number', label = 'Channel Frequency', description = 'Provide Channel Frequency', icon = 'fa-wifi', precision = 2},
+                                        { type = 'number', label = 'Channel Frequency', description = 'Provide Channel Frequency', icon = 'fa-wifi', precision = 2 },
                                     })
                                     showJammerText()
                                     if not input then return end
@@ -343,6 +343,7 @@ function Radio:OpenJammerConfig(id)
                                 end
                             }
                             lib.registerContext(allowedChannels)
+                            
                             lib.showContext('jammer_allowed_channel')
                         end
                     }

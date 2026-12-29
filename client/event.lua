@@ -71,7 +71,7 @@ RegisterNetEvent('mm_radio:client:usejammer', function()
 end)
 
 RegisterNetEvent('mm_radio:client:syncobject', function(data)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == data.id and entity.object == data.object then return end
     end
@@ -91,12 +91,12 @@ RegisterNetEvent('mm_radio:client:syncobject', function(data)
             onEnter = OnEnterJammer
         })
     }
-    Radio.jammer[#Radio.jammer+1] = jammer
+    Radio.jammer[#Radio.jammer + 1] = jammer
     ToggleJammerZone(jammer, data.enable ~= false)
 end)
 
 RegisterNetEvent('mm_radio:client:changeJammerRange', function(id, range)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == id then
             entity.range = range
@@ -107,7 +107,7 @@ RegisterNetEvent('mm_radio:client:changeJammerRange', function(id, range)
 end)
 
 RegisterNetEvent('mm_radio:client:removeallowedchannel', function(id, allowedChannels)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == id then
             entity.allowedChannels = allowedChannels
@@ -118,7 +118,7 @@ RegisterNetEvent('mm_radio:client:removeallowedchannel', function(id, allowedCha
 end)
 
 RegisterNetEvent('mm_radio:client:addallowedchannel', function(id, allowedChannels)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == id then
             entity.allowedChannels = allowedChannels
@@ -129,7 +129,7 @@ RegisterNetEvent('mm_radio:client:addallowedchannel', function(id, allowedChanne
 end)
 
 RegisterNetEvent('mm_radio:client:togglejammer', function(id, state)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == id then
             entity.enable = state
@@ -140,7 +140,7 @@ RegisterNetEvent('mm_radio:client:togglejammer', function(id, state)
 end)
 
 RegisterNetEvent('mm_radio:client:removejammer', function(id)
-    for i=1, #Radio.jammer do
+    for i = 1, #Radio.jammer do
         local entity = Radio.jammer[i]
         if entity.id == id then
             ToggleJammerZone(entity, false)
